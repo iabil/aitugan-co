@@ -8,7 +8,7 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Aitagan&Co",
+    pageTitle: "Aitugan&Co",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
@@ -17,7 +17,8 @@ const config: QuartzConfig = {
     },
     locale: "en-US",
     baseUrl: "iabil.github.io/aitugan-co",
-    ignorePatterns: ["private", "templates", ".obsidian"],
+    directory: "content", // Явно указываем content как источник
+    ignorePatterns: ["private", "templates", ".obsidian", "docs"], // Игнорируем docs
     defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",
@@ -81,15 +82,15 @@ const config: QuartzConfig = {
       Plugin.FolderPage(),
       Plugin.TagPage(),
       Plugin.ContentIndex({
-        enableSiteMap: true,
-        enableRSS: true,
+        enableSiteMap: false, // Отключаем, если RSS не нужен
+        enableRSS: false,    // Отключаем RSS
       }),
       Plugin.Assets(),
       Plugin.Static(),
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
-      // Comment out CustomOgImages to speed up build time
-      Plugin.CustomOgImages(),
+      // Комментируем CustomOgImages для ускорения сборки
+      // Plugin.CustomOgImages(),
     ],
   },
 }
