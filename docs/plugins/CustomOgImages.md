@@ -237,6 +237,7 @@ export const customImage: SocialImageOptions["imageStructure"] = (
 The following example includes a customized social image with a custom background and formatted date:
 
 ```typescript title="custom-og.tsx"
+// This is a static example, not a Liquid template
 export const og: SocialImageOptions["Component"] = (
   cfg: GlobalConfiguration,
   fileData: QuartzPluginData,
@@ -266,7 +267,7 @@ export const og: SocialImageOptions["Component"] = (
         alignItems: "flex-start",
         height: "100%",
         width: "100%",
-        backgroundImage: `url("https://${cfg.baseUrl}/static/og-image.jpeg")`,
+        backgroundImage: "url(\\"https://<base-url>/static/og-image.jpeg\\")", // Экранировано
         backgroundSize: "100% 100%",
       }}
     >
@@ -295,7 +296,7 @@ export const og: SocialImageOptions["Component"] = (
         }}
       >
         <img
-          src={`"https://${cfg.baseUrl}/static/icon.jpeg"`}
+          src={"https://<base-url>/static/icon.jpeg"} // Экранировано
           style={{
             position: "relative",
             backgroundClip: "border-box",
@@ -357,4 +358,4 @@ export const og: SocialImageOptions["Component"] = (
     </div>
   )
 }
-```
+// End of static example
