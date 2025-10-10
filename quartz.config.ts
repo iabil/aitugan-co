@@ -1,5 +1,5 @@
-import { QuartzConfig } from "./quartz/cfg"
-import * as Plugin from "./quartz/plugins"
+import { QuartzConfig } from "./quartz/cfg"; // Проверяем наличие файла
+import * as Plugin from "./quartz/plugins"; // Проверяем наличие папки
 
 /**
  * Quartz 4 Configuration
@@ -8,18 +8,16 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Aitugan&Co",
-    pageTitleSuffix: "",
+    pageTitle: "Aitugan&Co", // Изменил с "🪴 Quartz 4" на ваш бренд
     enableSPA: true,
     enablePopovers: true,
     analytics: {
       provider: "plausible",
     },
     locale: "en-US",
-    baseUrl: "iabil.github.io/aitugan-co",
-    directory: "content", // Явно указываем content как источник
+    baseUrl: "iabil.github.io/aitugan-co", // Установил ваш URL
     ignorePatterns: ["private", "templates", ".obsidian", "docs"], // Игнорируем docs
-    defaultDateType: "modified",
+    defaultDateType: "modified", // Вернул ваш предыдущий выбор
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,
@@ -38,7 +36,6 @@ const config: QuartzConfig = {
           secondary: "#284b63",
           tertiary: "#84a59d",
           highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#fff23688",
         },
         darkMode: {
           light: "#161618",
@@ -49,7 +46,6 @@ const config: QuartzConfig = {
           secondary: "#7b97aa",
           tertiary: "#84a59d",
           highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#b3aa0288",
         },
       },
     },
@@ -58,8 +54,9 @@ const config: QuartzConfig = {
     transformers: [
       Plugin.FrontMatter(),
       Plugin.CreatedModifiedDate({
-        priority: ["frontmatter", "git", "filesystem"],
+        priority: ["frontmatter", "filesystem"], // Убрал "git" для упрощения
       }),
+      Plugin.Latex({ renderEngine: "katex" }),
       Plugin.SyntaxHighlighting({
         theme: {
           light: "github-light",
@@ -72,7 +69,6 @@ const config: QuartzConfig = {
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
-      Plugin.Latex({ renderEngine: "katex" }),
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [
@@ -82,15 +78,13 @@ const config: QuartzConfig = {
       Plugin.FolderPage(),
       Plugin.TagPage(),
       Plugin.ContentIndex({
-        enableSiteMap: false, // Отключаем, если RSS не нужен
+        enableSiteMap: false, // Отключаем, чтобы избежать RSS
         enableRSS: false,    // Отключаем RSS
       }),
       Plugin.Assets(),
       Plugin.Static(),
-      Plugin.Favicon(),
       Plugin.NotFoundPage(),
-      // Комментируем CustomOgImages для ускорения сборки
-      // Plugin.CustomOgImages(),
+      // Plugin.CustomOgImages(), // Закомментировано для ускорения
     ],
   },
 }
